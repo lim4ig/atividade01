@@ -1,0 +1,135 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace atividade01
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void btnIdade_Click(object sender, EventArgs e)
+        {
+            if (txtCampo.Text != string.Empty)
+            {
+                int idadeUsuario = int.Parse(txtCampo.Text);
+                // se a idade do usuario for maior ou igual a 18
+                //Resualtado :você é maior de idade
+
+                if (idadeUsuario >= 18)
+                {
+                    //MessageBox.Show(" Você é MAIOR de Idade ");
+                    lbResultado.Text = "Você é MAIOR de idade";
+                }
+                else
+                {
+                    //MessageBox.Show(" Você é MENOR de Idade ");
+                    lbResultado.Text = "Você é MAIOR de idade";
+                }
+
+            }
+            else
+            {
+                MessageBox.Show("Por favor insira a sua idade",
+                    "Mensagem de Aviso");
+            }
+
+        }
+        private void btnTabuada_Click(object sender, EventArgs e)
+        {
+            int numeroUsuario = int.Parse(txtCampo.Text);
+            int resultado;
+            string respostaFinal = "";
+            //para variavel inicial, condição, calculo
+
+            for (int contador = 1; contador <= 10; contador += 1)
+            {
+                resultado = numeroUsuario * contador;
+                respostaFinal += numeroUsuario + "x" + contador + "=" + resultado + "\n";
+
+            }
+            MessageBox.Show(respostaFinal, "Tabuada do " + numeroUsuario);
+        }
+
+        private void btnAprendendo_Click(object sender, EventArgs e)
+        {
+            int qntdRepeticao = int.Parse(txtCampo.Text);
+            int contador = 1;
+            //enquanto
+            while (contador <= qntdRepeticao)
+            {
+                MessageBox.Show("Estou aprendendo laço de repetição: x" + contador);
+
+
+                contador++;
+
+
+            }
+        }
+
+        private void btnContar10_Click(object sender, EventArgs e)
+        {
+            //break
+            //continue
+
+            int numroUsuario = 7;
+            int contador = 0;
+
+            while (contador == numroUsuario)
+            {
+                // continue 'da pulo' no codigo, ele faz o 
+                // loop voltar para o começo e ignora o resto do laço
+                // continue;
+
+                //break finalizar a execução do loop todo, diferente do continue que 
+                //vai rodar até finalizar o laço o break força o laço a ser finalizado
+                break;
+            }
+            MessageBox.Show("Contagem " + contador);
+        }
+        private void btnJogar_Click(object sender, EventArgs e)
+        {
+            // etapa 01 - gerar um numero aleatorio
+            Random aleatorio = new Random();
+            int numeroSorteado = aleatorio.Next(1, 11);
+
+            string numeroSecretoSorteado = lbResultado.Text;
+            string numeroDigitadoUsuario = txtCampo.Text;
+
+            if (numeroSecretoSorteado == "Resultado")
+            {
+                lbResultado.Text = numeroSorteado.ToString();
+                numeroSecretoSorteado = numeroSorteado.ToString();
+                lbResultado.Visible = false;
+            }
+
+            // etapa 02 - pegar valor do usuario e validar se é igual ao numero sorteado
+            if (numeroSecretoSorteado == numeroDigitadoUsuario)
+            {
+                MessageBox.Show("Parabéns você ganhou!!");
+            }
+
+            // etapa 03 - validar se o numero é maior que o numero sorteado
+            if (int.Parse(numeroDigitadoUsuario) > int.Parse(numeroSecretoSorteado))
+            {
+                MessageBox.Show("O numero que você digitou é MAIOR que o valor secreto");
+            }
+
+            // etapa 04 - validar se o numero é menor que o numero sorteado
+            if (int.Parse(numeroDigitadoUsuario) < int.Parse(numeroSecretoSorteado))
+            {
+                MessageBox.Show("O numero que você digitou é MENOR que o valor secreto");
+            }
+        }
+    }
+    
+}
