@@ -118,7 +118,7 @@ namespace atividade01
                 MessageBox.Show("Parabéns você ganhou!!");
             }
 
-            // etapa 03 - validar se o numero é maior que o numero sorteado
+            // etapa 03 - validar se o numero é maior que o numero sorteado 
             if (int.Parse(numeroDigitadoUsuario) > int.Parse(numeroSecretoSorteado))
             {
                 MessageBox.Show("O numero que você digitou é MAIOR que o valor secreto");
@@ -129,6 +129,11 @@ namespace atividade01
             {
                 MessageBox.Show("O numero que você digitou é MENOR que o valor secreto");
             }
+        }
+
+        private void txtCampo_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
     

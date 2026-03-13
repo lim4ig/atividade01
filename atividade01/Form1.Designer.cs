@@ -44,6 +44,7 @@
             this.txtCampo.Name = "txtCampo";
             this.txtCampo.Size = new System.Drawing.Size(231, 20);
             this.txtCampo.TabIndex = 0;
+            this.txtCampo.TextChanged += new System.EventHandler(this.txtCampo_TextChanged);
             // 
             // btnIdade
             // 
